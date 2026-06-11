@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare - Premium Skincare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a4d3e',
+                        secondary: '#c9a87c',
+                        cream: '#faf7f2',
+                        charcoal: '#1a1a1a',
+                        sage: '#2d5a4a',
+                        gold: '#d4af37',
+                        muted: '#8b7355'
+                    },
+                    fontFamily: {
+                        display: ['Cormorant Garamond', 'serif'],
+                        body: ['DM Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #faf7f2;
+            --fg: #1a1a1a;
+            --muted: #8b7355;
+            --accent: #c9a87c;
+            --primary: #1a4d3e;
+            --card: #ffffff;
+            --border: rgba(26, 77, 62, 0.1);
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        .dark {
+            --bg: #0f1412;
+            --fg: #faf7f2;
+            --muted: #a8a095;
+            --accent: #d4af37;
+            --primary: #2d5a4a;
+            --card: #1a2420;
+            --border: rgba(201, 168, 124, 0.15);
+            --glass: rgba(26, 36, 32, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .font-display {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 0.3em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: var(--border);
+            margin-top: 2rem;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            animation: loading 2s ease-in-out forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+        }
+
+        /* Gradient Background */
+        .hero-gradient {
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(26, 77, 62, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(201, 168, 124, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(45, 90, 74, 0.05) 0%, transparent 70%),
+                var(--bg);
+        }
+
+        .dark .hero-gradient {
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(45, 90, 74, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(26, 77, 62, 0.1) 0%, transparent 70%),
+                var(--bg);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll.delay-100 { transition-delay: 0.1s; }
+        .animate-on-scroll.delay-200 { transition-delay: 0.2s; }
+        .animate-on-scroll.delay-300 { transition-delay: 0.3s; }
+        .animate-on-scroll.delay-400 { transition-delay: 0.4s; }
+        .animate-on-scroll.delay-500 { transition-delay: 0.5s; }
+
+        /* Navbar */
+        .navbar {
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(26, 77, 62, 0.15);
+        }
+
+        .dark .product-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image-wrapper img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .product-image-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .product-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 77, 62, 0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--sage));
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(26, 77, 62, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            transition: all 0.4s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 420px;
+            max-width: 100vw;
+            height: 100vh;
+            background: var(--card);
+            z-index: 1000;
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 999;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Search Modal */
+        .search-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .search-modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Before/After Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item .before-img,
+        .gallery-item .after-img {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover .before-img {
+            transform: translateX(-100%);
+        }
+
+        .gallery-item:hover .after-img {
+            transform: translateX(0);
+        }
+
+        .gallery-item .after-img {
+            transform: translateX(100%);
+        }
+
+        /* Category Cards */
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+
+        .category-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .category-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Ingredient Cards */
+        .ingredient-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+        }
+
+        .ingredient-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(26, 77, 62, 0.1);
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 6rem;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--sage));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            z-index: 100;
+            cursor: pointer;
+            border: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(26, 77, 62, 0.3);
+        }
+
+        /* Star Rating */
+        .star {
+            color: var(--accent);
+        }
+
+        /* Stock Status */
+        .in-stock {
+            color: #22c55e;
+        }
+
+        .low-stock {
+            color: #f59e0b;
+        }
+
+        .out-of-stock {
+            color: #ef4444;
+        }
+
+        /* Input Styles */
+        input, textarea {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--fg);
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 77, 62, 0.1);
+        }
+
+        /* Filter Buttons */
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--fg);
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Counter Animation */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Feature Icons */
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--sage));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg);
+            z-index: 1000;
+            transition: left 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-menu.open {
+            left: 0;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Map Container */
+        .map-container {
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        /* Floating Elements */
+        .float-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-element:nth-child(2) {
+            animation-delay: -2s;
+        }
+
+        .float-element:nth-child(3) {
+            animation-delay: -4s;
+        }
+
+        /* Shimmer Effect */
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        /* Newsletter Gradient */
+        .newsletter-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--sage) 50%, var(--primary) 100%);
+        }
+
+        /* Footer Gradient */
+        .footer-gradient {
+            background: linear-gradient(180deg, var(--card) 0%, var(--bg) 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">GLOWCARE</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-display text-2xl font-semibold" style="color: var(--fg);">Your Cart</h3>
+                <button id="closeCart" class="p-2 hover:opacity-70 transition-opacity" aria-label="Close cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto">
+                <!-- Cart items will be inserted here -->
+            </div>
+            <div class="border-t pt-6 mt-6" style="border-color: var(--border);">
+                <div class="flex justify-between mb-4">
+                    <span class="font-medium" style="color: var(--muted);">Subtotal</span>
+                    <span class="font-semibold" id="cartTotal" style="color: var(--fg);">$0.00</span>
+                </div>
+                <button class="btn-primary w-full py-4 rounded-xl font-semibold text-lg">
+                    Checkout
+                </button>
+                <p class="text-center mt-4 text-sm" style="color: var(--muted);">Free shipping on orders over $50</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="flex items-start justify-center pt-32 px-4">
+            <div class="w-full max-w-2xl">
+                <div class="relative">
+                    <input type="text" id="searchInput" placeholder="Search products..." 
+                        class="w-full px-6 py-5 text-xl rounded-2xl" style="background: var(--card);">
+                    <button id="closeSearch" class="absolute right-4 top-1/2 -translate-y-1/2 p-2 text-white/70 hover:text-white transition-colors" aria-label="Close search">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="searchResults" class="mt-6 rounded-2xl overflow-hidden" style="background: var(--card); display: none;">
+                    <!-- Search results will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-10">
+                <span class="font-display text-2xl font-semibold" style="color: var(--primary);">GlowCare</span>
+                <button id="closeMobileMenu" class="p-2" aria-label="Close menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <nav class="space-y-6">
+                <a href="#products" class="block text-xl font-medium py-2" style="color: var(--fg);">Products</a>
+                <a href="#categories" class="block text-xl font-medium py-2" style="color: var(--fg);">Categories</a>
+                <a href="#ingredients" class="block text-xl font-medium py-2" style="color: var(--fg);">Ingredients</a>
+                <a href="#testimonials" class="block text-xl font-medium py-2" style="color: var(--fg);">Reviews</a>
+                <a href="#contact" class="block text-xl font-medium py-2" style="color: var(--fg);">Contact</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 py-4 px-6 lg:px-12" id="navbar">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="font-display text-2xl lg:text-3xl font-semibold" style="color: var(--primary);">GlowCare</a>
+            
+            <div class="hidden lg:flex items-center gap-10">
+                <a href="#products" class="font-medium hover:opacity-70 transition-opacity" style="color: var(--fg);">Products</a>
+                <a href="#categories" class="font-medium hover:opacity-70 transition-opacity" style="color: var(--fg);">Categories</a>
+                <a href="#ingredients" class="font-medium hover:opacity-70 transition-opacity" style="color: var(--fg);">Ingredients</a>
+                <a href="#testimonials" class="font-medium hover:opacity-70 transition-opacity" style="color: var(--fg);">Reviews</a>
+                <a href="#contact" class="font-medium hover:opacity-70 transition-opacity" style="color: var(--fg);">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button id="searchBtn" class="p-2 hover:opacity-70 transition-opacity" aria-label="Search">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+                <button id="cartBtn" class="p-2 hover:opacity-70 transition-opacity relative" aria-label="Cart">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                    <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs flex items-center justify-center text-white" style="background: var(--accent); display: none;">0</span>
+                </button>
+                <button id="themeToggle" class="p-2 hover:opacity-70 transition-opacity" aria-label="Toggle theme">
+                    <svg id="sunIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg id="moonIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+                <button id="mobileMenuBtn" class="lg:hidden p-2" aria-label="Open menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen pt-24 lg:pt-0 flex items-center relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-20 left-10 w-64 h-64 rounded-full float-element" style="background: radial-gradient(circle, rgba(201, 168, 124, 0.1) 0%, transparent 70%);"></div>
+            <div class="absolute bottom-40 right-20 w-96 h-96 rounded-full float-element" style="background: radial-gradient(circle, rgba(26, 77, 62, 0.08) 0%, transparent 70%);"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="animate-on-scroll">
+                        <span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6" style="background: rgba(26, 77, 62, 0.1); color: var(--primary);">
+                            Premium Skincare Collection
+                        </span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight mb-6 animate-on-scroll delay-100" style="color: var(--fg);">
+                        Reveal Your<br>
+                        <span style="color: var(--primary);">Natural Glow</span>
+                    </h1>
+                    <p class="text-lg md:text-xl mb-10 max-w-lg animate-on-scroll delay-200" style="color: var(--muted);">
+                        Discover the science of radiant skin with our dermatologist-approved formulas crafted from the finest organic ingredients.
+                    </p>
+                    <div class="flex flex-wrap gap-4 animate-on-scroll delay-300">
+                        <a href="#products" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg">
+                            Shop Now
+                        </a>
+                        <a href="#categories" class="btn-secondary px-8 py-4 rounded-full font-semibold text-lg">
+                            Explore Products
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-8 mt-12 animate-on-scroll delay-400">
+                        <div class="flex -space-x-3">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Customer" class="w-12 h-12 rounded-full border-2" style="border-color: var(--card);">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Customer" class="w-12 h-12 rounded-full border-2" style="border-color: var(--card);">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Customer" class="w-12 h-12 rounded-full border-2" style="border-color: var(--card);">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Customer" class="w-12 h-12 rounded-full border-2" style="border-color: var(--card);">
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1">
+                                <span class="star">&#9733;</span>
+                                <span class="star">&#9733;</span>
+                                <span class="star">&#9733;</span>
+                                <span class="star">&#9733;</span>
+                                <span class="star">&#9733;</span>
+                            </div>
+                            <p class="text-sm" style="color: var(--muted);">100K+ Happy Customers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 relative animate-on-scroll delay-200">
+                    <div class="relative">
+                        <div class="absolute -inset-4 rounded-3xl" style="background: linear-gradient(135deg, rgba(26, 77, 62, 0.1), rgba(201, 168, 124, 0.1)); filter: blur(40px);"></div>
+                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=900&fit=crop" alt="Premium Skincare Products" class="relative rounded-3xl w-full object-cover shadow-2xl" style="aspect-ratio: 4/5;">
+                    </div>
+                    <!-- Floating Product Cards -->
+                    <div class="absolute -left-10 top-1/4 glass rounded-2xl p-4 shadow-xl hidden md:block float-element">
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=100&h=100&fit=crop" alt="Serum" class="w-16 h-16 rounded-xl object-cover">
+                            <div>
+                                <p class="font-medium text-sm" style="color: var(--fg);">Vitamin C Serum</p>
+                                <p class="text-sm font-semibold" style="color: var(--primary);">$29</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -right-6 bottom-1/4 glass rounded-2xl p-4 shadow-xl hidden md:block float-element" style="animation-delay: -3s;">
+                        <div class="flex items-center gap-2">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: rgba(34, 197, 94, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+                                    <path d="M20 6L9 17l-5-5"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-sm" style="color: var(--fg);">100% Organic</p>
+                                <p class="text-xs" style="color: var(--muted);">Certified Ingredients</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-24 px-6 lg:px-12 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-display text-3xl md:text-4xl font-semibold mb-4" style="color: var(--fg);">Why Choose GlowCare</h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color: var(--muted);">Experience the difference of premium skincare crafted with care and backed by science.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div class="feature-card text-center p-6 rounded-2xl animate-on-scroll" style="background: var(--card); border: 1px solid var(--border);">
+                    <div class="feature-icon mx-auto mb-4">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">100% Organic</h3>
+                    <p class="text-sm" style="color: var(--muted);">Pure natural ingredients</p>
+                </div>
+                <div class="feature-card text-center p-6 rounded-2xl animate-on-scroll delay-100" style="background: var(--card); border: 1px solid var(--border);">
+                    <div class="feature-icon mx-auto mb-4">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Dermatologist Approved</h3>
+                    <p class="text-sm" style="color: var(--muted);">Clinically tested</p>
+                </div>
+                <div class="feature-card text-center p-6 rounded-2xl animate-on-scroll delay-200" style="background: var(--card); border: 1px solid var(--border);">
+                    <div class="feature-icon mx-auto mb-4">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="3" width="15" height="13"/>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                            <circle cx="5.5" cy="18.5" r="2.5"/>
+                            <circle cx="18.5" cy="18.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Fast Delivery</h3>
+                    <p class="text-sm" style="color: var(--muted);">2-3 days shipping</p>
+                </div>
+                <div class="feature-card text-center p-6 rounded-2xl animate-on-scroll delay-300" style="background: var(--card); border: 1px solid var(--border);">
+                    <div class="feature-icon mx-auto mb-4">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Secure Payment</h3>
+                    <p class="text-sm" style="color: var(--muted);">100% protected</p>
+                </div>
+                <div class="feature-card text-center p-6 rounded-2xl animate-on-scroll delay-400 col-span-2 md:col-span-1" style="background: var(--card); border: 1px solid var(--border);">
+                    <div class="feature-icon mx-auto mb-4">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Cruelty Free</h3>
+                    <p class="text-sm" style="color: var(--muted);">Never tested on animals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase Section -->
+    <section id="products" class="py-24 px-6 lg:px-12 relative" style="background: linear-gradient(180deg, transparent, rgba(26, 77, 62, 0.03), transparent);">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 animate-on-scroll">
+                <span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background: rgba(26, 77, 62, 0.1); color: var(--primary);">
+                    Our Bestsellers
+                </span>
+                <h2 class="font-display text-3xl md:text-5xl font-semibold mb-4" style="color: var(--fg);">Premium Skincare Products</h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color: var(--muted);">Transform your skincare routine with our carefully formulated products.</p>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 animate-on-scroll">
+                <button class="filter-btn px-6 py-3 rounded-full font-medium active" data-filter="all">All Products</button>
+                <button class="filter-btn px-6 py-3 rounded-full font-medium" data-filter="face-care">Face Care</button>
+                <button class="filter-btn px-6 py-3 rounded-full font-medium" data-filter="serums">Serums</button>
+                <button class="filter-btn px-6 py-3 rounded-full font-medium" data-filter="sun-protection">Sun Protection</button>
+                <button class="filter-btn px-6 py-3 rounded-full font-medium" data-filter="kits">Kits</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-24 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-display text-3xl md:text-4xl font-semibold mb-4" style="color: var(--fg);">Shop by Category</h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color: var(--muted);">Find the perfect products for your specific skincare needs.</p>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="category-card rounded-2xl overflow-hidden transition-all duration-300 animate-on-scroll">
+                    <div class="relative h-64">
+                        <img src="https://enlivenskincare.pk/cdn/shop/products/Untitled-2_Recovered_-04_c45853d6-169f-4fa0-9e8b-cdb972467b20.png?v=1718878805" alt="Cream" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(26, 77, 62, 0.9), transparent);"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="font-display text-2xl font-semibold text-white mb-1">Face Care</h3>
+                            <p class="text-white/80 text-sm">24 Products</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card rounded-2xl overflow-hidden transition-all duration-300 animate-on-scroll delay-100">
+                    <div class="relative h-64">
+                        <img src="https://www.futeshop.com/cdn/shop/files/Instant-Radiant_copy_86077002-67e6-43cc-a8a5-84f44ef7d5f2.webp?v=1770623868&width=1000" alt="Skin Brightening" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(26, 77, 62, 0.9), transparent);"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="font-display text-2xl font-semibold text-white mb-1">Skin Brightening</h3>
+                            <p class="text-white/80 text-sm">18 Products</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card rounded-2xl overflow-hidden transition-all duration-300 animate-on-scroll delay-200">
+                    <div class="relative h-64">
+                        <img src="https://carezone.pk/cdn/shop/files/20260311-110716.jpg?v=1773839603&width=1024" alt="Acne Treatment" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(26, 77, 62, 0.9), transparent);"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="font-display text-2xl font-semibold text-white mb-1">Acne Treatment</h3>
+                            <p class="text-white/80 text-sm">12 Products</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card rounded-2xl overflow-hidden transition-all duration-300 animate-on-scroll delay-300">
+                    <div class="relative h-64">
+                        <img src="https://i0.wp.com/whizlaboratories.com/wp-content/uploads/2017/12/SPF-100-SunScreen-3.webp?fit=2000%2C2000&ssl=1" alt="Sun Protection" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(26, 77, 62, 0.9), transparent);"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="font-display text-2xl font-semibold text-white mb-1">Sun Protection</h3>
+                            <p class="text-white/80 text-sm">8 Products</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card rounded-2xl overflow-hidden transition-all duration-300 animate-on-scroll delay-400">
+                    <div class="relative h-64">
+                        <img src="https://vincecare.com/cdn/shop/files/VINCE_Multi-Level_Moisturizing_Cream.png?v=1780136330" alt="Hydration" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(26, 77, 62, 0.9), transparent);"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="font-display text-2xl font-semibold text-white mb-1">Hydration</h3>
+                            <p class="text-white/80 text-sm">15 Products</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card rounded-2xl overflow-hidden transition-all duration-300 animate-on-scroll delay-500">
+                    <div class="relative h-64">
+                        <img src="https://pierrecardin.pk/cdn/shop/files/54.jpg?v=1750938371" alt="Anti Aging" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(26, 77, 62, 0.9), transparent);"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <h3 class="font-display text-2xl font-semibold text-white mb-1">Anti Aging</h3>
+                            <p class="text-white/80 text-sm">20 Products</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section id="ingredients" class="py-24 px-6 lg:px-12 relative overflow-hidden">
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent, rgba(201, 168, 124, 0.05), transparent);"></div>
+        <div class="max-w-7xl mx-auto relative">
+            <div class="text-center mb-16 animate-on-scroll">
+                <span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background: rgba(201, 168, 124, 0.2); color: var(--accent);">
+                    Science-Backed
+                </span>
+                <h2 class="font-display text-3xl md:text-4xl font-semibold mb-4" style="color: var(--fg);">Powerful Ingredients</h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color: var(--muted);">We use only the most effective, clinically proven ingredients in our formulas.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="ingredient-card p-6 rounded-2xl text-center animate-on-scroll">
+                    <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(255, 165, 0, 0.2), rgba(255, 165, 0, 0.1));">
+                        <span class="font-display text-2xl font-bold" style="color: #ffa500;">C</span>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Vitamin C</h3>
+                    <p class="text-sm" style="color: var(--muted);">Brightens & protects</p>
+                </div>
+                <div class="ingredient-card p-6 rounded-2xl text-center animate-on-scroll delay-100">
+                    <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(147, 112, 219, 0.2), rgba(147, 112, 219, 0.1));">
+                        <span class="font-display text-2xl font-bold" style="color: #9370db;">N</span>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Niacinamide</h3>
+                    <p class="text-sm" style="color: var(--muted);">Pore refining</p>
+                </div>
+                <div class="ingredient-card p-6 rounded-2xl text-center animate-on-scroll delay-200">
+                    <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(46, 139, 87, 0.2), rgba(46, 139, 87, 0.1));">
+                        <span class="font-display text-xl font-bold" style="color: #2e8b57;">SA</span>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Salicylic Acid</h3>
+                    <p class="text-sm" style="color: var(--muted);">Acne fighting</p>
+                </div>
+                <div class="ingredient-card p-6 rounded-2xl text-center animate-on-scroll delay-300">
+                    <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(0, 191, 255, 0.2), rgba(0, 191, 255, 0.1));">
+                        <span class="font-display text-xl font-bold" style="color: #00bfff;">HA</span>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Hyaluronic Acid</h3>
+                    <p class="text-sm" style="color: var(--muted);">Deep hydration</p>
+                </div>
+                <div class="ingredient-card p-6 rounded-2xl text-center animate-on-scroll delay-400">
+                    <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 182, 193, 0.1));">
+                        <span class="font-display text-xl font-bold" style="color: #db7093;">AA</span>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Alpha Arbutin</h3>
+                    <p class="text-sm" style="color: var(--muted);">Dark spot corrector</p>
+                </div>
+                <div class="ingredient-card p-6 rounded-2xl text-center animate-on-scroll delay-500">
+                    <div class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));">
+                        <span class="font-display text-2xl font-bold" style="color: #ffd700;">R</span>
+                    </div>
+                    <h3 class="font-semibold mb-2" style="color: var(--fg);">Retinol</h3>
+                    <p class="text-sm" style="color: var(--muted);">Anti-aging</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before & After Gallery -->
+    <section class="py-24 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-display text-3xl md:text-4xl font-semibold mb-4" style="color: var(--fg);">Real Transformations</h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color: var(--muted);">See the amazing results our customers have achieved with GlowCare products.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="gallery-item rounded-2xl overflow-hidden h-80 animate-on-scroll cursor-pointer">
+                    <div class="relative w-full h-full">
+                        <img src="https://garekarsmdskinclinic.com/wp-content/uploads/2022/11/MEDI-FACIALS-header.jpg" alt="Before treatment" class="before-img absolute inset-0 w-full h-full object-cover">
+                        <img src="https://www.perfectdrs.com/wp-content/uploads/2026/01/Facelift-recovery.webp" alt="After treatment" class="after-img absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute bottom-4 left-4 right-4 flex justify-between">
+                            <span class="px-3 py-1 rounded-full text-sm font-medium glass">Before</span>
+                            <span class="px-3 py-1 rounded-full text-sm font-medium glass">After</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden h-80 animate-on-scroll delay-100 cursor-pointer">
+                    <div class="relative w-full h-full">
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/072/460/025/small/facial-mask-application-for-skin-care-and-beauty-treatment-free-photo.jpg" alt="Before treatment" class="before-img absolute inset-0 w-full h-full object-cover">
+                        <img src="https://thumbs.dreamstime.com/b/beautiful-woman-touching-her-face-her-hand-pretty-candid-girl-flowers-facial-treatment-face-lifting-anti-aging-beautiful-143526934.jpg" alt="After treatment" class="after-img absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute bottom-4 left-4 right-4 flex justify-between">
+                            <span class="px-3 py-1 rounded-full text-sm font-medium glass">Before</span>
+                            <span class="px-3 py-1 rounded-full text-sm font-medium glass">After</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden h-80 animate-on-scroll delay-200 cursor-pointer">
+                    <div class="relative w-full h-full">
+                        <img src="https://media.istockphoto.com/id/1399469980/photo/close-up-portrait-of-anorganic-facial-mask-application-at-spa-salon-facial-treatment-skin.jpg?s=612x612&w=0&k=20&c=ZvZi_bdGLicsykUtlrHgQe70ftZzd_xPKvq2vzfOyV0=" alt="Before treatment" class="before-img absolute inset-0 w-full h-full object-cover">
+                        <img src="https://thumbs.dreamstime.com/b/beauty-model-showing-cheekbones-full-lips-beautiful-woman-face-skin-care-women-dermal-filler-permanent-make-up-cosmetology-257224827.jpg" alt="After treatment" class="after-img absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute bottom-4 left-4 right-4 flex justify-between">
+                            <span class="px-3 py-1 rounded-full text-sm font-medium glass">Before</span>
+                            <span class="px-3 py-1 rounded-full text-sm font-medium glass">After</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 px-6 lg:px-12 relative">
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(26, 77, 62, 0.03), transparent, rgba(26, 77, 62, 0.03));"></div>
+        <div class="max-w-7xl mx-auto relative">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-display text-3xl md:text-4xl font-semibold mb-4" style="color: var(--fg);">What Our Customers Say</h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color: var(--muted);">Join thousands of satisfied customers who have transformed their skin with GlowCare.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="testimonialsGrid">
+                <!-- Testimonials will be dynamically inserted -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-24 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="rounded-3xl p-12 relative overflow-hidden" style="background: linear-gradient(135deg, var(--primary), var(--sage));">
+                <div class="absolute inset-0 opacity-10">
+                    <svg width="100%" height="100%">
+                        <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <circle cx="2" cy="2" r="1" fill="white"/>
+                        </pattern>
+                        <rect width="100%" height="100%" fill="url(#dots)"/>
+                    </svg>
+                </div>
+                <div class="relative grid grid-cols-2 lg:grid-cols-4 gap-8 text-center text-white">
+                    <div class="animate-on-scroll">
+                        <div class="font-display text-5xl lg:text-6xl font-bold mb-2">
+                            <span class="counter" data-target="100">0</span>K+
+                        </div>
+                        <p class="text-white/80">Happy Customers</p>
+                    </div>
+                    <div class="animate-on-scroll delay-100">
+                        <div class="font-display text-5xl lg:text-6xl font-bold mb-2">
+                            <span class="counter" data-target="500">0</span>K+
+                        </div>
+                        <p class="text-white/80">Products Sold</p>
+                    </div>
+                    <div class="animate-on-scroll delay-200">
+                        <div class="font-display text-5xl lg:text-6xl font-bold mb-2">
+                            <span class="counter" data-target="4.9" data-decimals="1">0</span>
+                        </div>
+                        <p class="text-white/80">Average Rating</p>
+                    </div>
+                    <div class="animate-on-scroll delay-300">
+                        <div class="font-display text-5xl lg:text-6xl font-bold mb-2">
+                            <span class="counter" data-target="50">0</span>+
+                        </div>
+                        <p class="text-white/80">Countries Served</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-24 px-6 lg:px-12">
+        <div class="max-w-4xl mx-auto text-center animate-on-scroll">
+            <div class="newsletter-gradient rounded-3xl p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 rounded-full float-element" style="background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); transform: translate(30%, -30%);"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full float-element" style="background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); transform: translate(-30%, 30%);"></div>
+                <div class="relative">
+                    <h2 class="font-display text-3xl md:text-4xl font-semibold text-white mb-4">Stay Beautiful, Stay Updated</h2>
+                    <p class="text-lg text-white/80 mb-8 max-w-lg mx-auto">Subscribe to our newsletter for exclusive offers, skincare tips, and new product launches.</p>
+                    <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" id="newsletterForm">
+                        <input type="email" placeholder="Enter your email" required class="flex-1 px-6 py-4 rounded-full text-gray-900">
+                        <button type="submit" class="px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105" style="background: var(--accent); color: var(--charcoal);">
+                            Subscribe
+                        </button>
+                    </form>
+                    <p class="text-white/60 text-sm mt-4">Join 50,000+ subscribers. No spam, unsubscribe anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="animate-on-scroll">
+                    <h2 class="font-display text-3xl md:text-4xl font-semibold mb-6" style="color: var(--fg);">Get in Touch</h2>
+                    <p class="text-lg mb-8" style="color: var(--muted);">Have questions about our products or need skincare advice? We're here to help!</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(26, 77, 62, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1" style="color: var(--fg);">Address</h3>
+                                <p style="color: var(--muted);">123 Skincare Boulevard, DHA Phase 6<br>Karachi, Pakistan 75500</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(26, 77, 62, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1" style="color: var(--fg);">Phone</h3>
+                                <p style="color: var(--muted);">+92 21 3567 8900<br>+92 300 1234567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(26, 77, 62, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1" style="color: var(--fg);">Email</h3>
+                                <p style="color: var(--muted);">hello@glowcare.pk<br>support@glowcare.pk</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="mt-8 space-y-4" id="contactForm">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" placeholder="Your Name" required class="px-6 py-4 rounded-xl">
+                            <input type="email" placeholder="Your Email" required class="px-6 py-4 rounded-xl">
+                        </div>
+                        <input type="text" placeholder="Subject" class="px-6 py-4 rounded-xl w-full">
+                        <textarea placeholder="Your Message" rows="4" required class="px-6 py-4 rounded-xl w-full resize-none"></textarea>
+                        <button type="submit" class="btn-primary px-8 py-4 rounded-xl font-semibold">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                <div class="animate-on-scroll delay-200">
+                    <div class="map-container rounded-2xl h-full min-h-96">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.276556941!2d67.0564!3d24.8285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ5JzQyLjYiTiA2N8KwMDMnMjMuMCJF!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; min-height: 400px;" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            title="GlowCare Location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-gradient pt-16 pb-8 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2 md:col-span-1">
+                    <a href="#" class="font-display text-2xl font-semibold mb-4 block" style="color: var(--primary);">GlowCare</a>
+                    <p class="mb-6" style="color: var(--muted);">Premium skincare products crafted with love and backed by science for your most radiant skin.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: var(--primary); color: white;" aria-label="Facebook">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: var(--primary); color: white;" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: var(--primary); color: white;" aria-label="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: var(--primary); color: white;" aria-label="YouTube">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"/>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4" style="color: var(--fg);">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#products" class="transition-colors hover:opacity-70" style="color: var(--muted);">Products</a></li>
+                        <li><a href="#categories" class="transition-colors hover:opacity-70" style="color: var(--muted);">Categories</a></li>
+                        <li><a href="#ingredients" class="transition-colors hover:opacity-70" style="color: var(--muted);">Ingredients</a></li>
+                        <li><a href="#testimonials" class="transition-colors hover:opacity-70" style="color: var(--muted);">Reviews</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4" style="color: var(--fg);">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="transition-colors hover:opacity-70" style="color: var(--muted);">FAQ</a></li>
+                        <li><a href="#" class="transition-colors hover:opacity-70" style="color: var(--muted);">Shipping Info</a></li>
+                        <li><a href="#" class="transition-colors hover:opacity-70" style="color: var(--muted);">Returns</a></li>
+                        <li><a href="#contact" class="transition-colors hover:opacity-70" style="color: var(--muted);">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4" style="color: var(--fg);">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="transition-colors hover:opacity-70" style="color: var(--muted);">Privacy Policy</a></li>
+                        <li><a href="#" class="transition-colors hover:opacity-70" style="color: var(--muted);">Terms of Service</a></li>
+                        <li><a href="#" class="transition-colors hover:opacity-70" style="color: var(--muted);">Cookie Policy</a></li>
+                        <li><a href="#" class="transition-colors hover:opacity-70" style="color: var(--muted);">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t pt-8 flex flex-col md:flex-row items-center justify-between gap-4" style="border-color: var(--border);">
+                <p style="color: var(--muted);">&copy; 2024 GlowCare. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/100px-Visa_Inc._logo.svg.png" alt="Visa" class="h-6 object-contain opacity-50">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/100px-Mastercard-logo.svg.png" alt="Mastercard" class="h-6 object-contain opacity-50">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/100px-PayPal.svg.png" alt="PayPal" class="h-6 object-contain opacity-50">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Gentle Face Wash",
+                price: 24,
+                rating: 4.8,
+                reviews: 256,
+                stock: "In Stock",
+                stockClass: "in-stock",
+                category: "face-care",
+                location: "Karachi, Pakistan",
+                delivery: "2-3 Days",
+                ingredients: ["Aloe Vera", "Chamomile", "Vitamin E"],
+                image: "https://swisscare.pk/cdn/shop/files/8C6A2017_1200x.jpg?v=1746910649",
+                description: "Gentle cleansing formula for all skin types"
+            },
+            {
+                id: 2,
+                name: "Vitamin C Serum",
+                price: 29,
+                rating: 4.9,
+                reviews: 512,
+                stock: "In Stock",
+                stockClass: "in-stock",
+                category: "serums",
+                location: "Lahore, Pakistan",
+                delivery: "2-3 Days",
+                ingredients: ["Vitamin C", "Hyaluronic Acid", "Niacinamide"],
+                image: "https://www.sabashop.com/cdn/shop/products/yc-vitamin-c-face-serum-935329.jpg?v=1757159672&width=2048",
+                description: "Brightening serum for radiant skin"
+            },
+            {
+                id: 3,
+                name: "SPF 50 Sunscreen",
+                price: 32,
+                rating: 4.7,
+                reviews: 189,
+                stock: "In Stock",
+                stockClass: "in-stock",
+                category: "sun-protection",
+                location: "Islamabad, Pakistan",
+                delivery: "3-4 Days",
+                ingredients: ["Zinc Oxide", "Titanium Dioxide", "Vitamin E"],
+                image: "https://bbabysuleman.com/cdn/shop/files/vitamincsunscreenwebpic_a7d0e4b1-bb7a-4726-8c60-57bb211f791b.jpg?v=1775907206&width=1946",
+                description: "Broad spectrum protection with no white cast"
+            },
+            {
+                id: 4,
+                name: "Deep Hydration Moisturizer",
+                price: 38,
+                rating: 4.8,
+                reviews: 324,
+                stock: "Low Stock",
+                stockClass: "low-stock",
+                category: "face-care",
+                location: "Karachi, Pakistan",
+                delivery: "2-3 Days",
+                ingredients: ["Hyaluronic Acid", "Ceramides", "Squalane"],
+                image: "https://bioaqua.com.pk/cdn/shop/products/v7Creamlatest_1200x.webp?v=1758646607",
+                description: "Intensive moisturizer for dry skin"
+            },
+            {
+                id: 5,
+                name: "Repair Night Cream",
+                price: 45,
+                rating: 4.9,
+                reviews: 278,
+                stock: "In Stock",
+                stockClass: "in-stock",
+                category: "face-care",
+                location: "Karachi, Pakistan",
+                delivery: "2-3 Days",
+                ingredients: ["Retinol", "Peptides", "Vitamin E"],
+                image: "https://www.eshaistic.pk/wp-content/uploads/2023/05/guanjing-skin-deeply-moisturize-repair-night-cream-100g-2.jpg",
+            },
+            {
+                id: 6,
+                name: "Brightening Cream",
+                price: 42,
+                rating: 4.7,
+                reviews: 156,
+                stock: "In Stock",
+                stockClass: "in-stock",
+                category: "serums",
+                location: "Lahore, Pakistan",
+                delivery: "2-3 Days",
+                ingredients: ["Alpha Arbutin", "Kojic Acid", "Niacinamide"],
+                image: "https://www.shecosmetics.pk/cdn/shop/files/11_2f488b57-1a44-4a17-92a1-d9f0d210079d_1024x1024.jpg?v=1773226174",
+                description: "Fade dark spots and even skin tone"
+            },
+            {
+                id: 7,
+                name: "Acne Control Kit",
+                price: 79,
+                rating: 4.8,
+                reviews: 423,
+                stock: "In Stock",
+                stockClass: "in-stock",
+                category: "kits",
+                location: "Islamabad, Pakistan",
+                delivery: "3-4 Days",
+                ingredients: ["Salicylic Acid", "Tea Tree Oil", "Niacinamide"],
+                image: "https://www.mamaorganic.pk/cdn/shop/files/TeaTreeAcneControlKit.jpg?v=1728025962",
+                description: "Complete 3-step acne treatment system"
+            },
+            {
+                id: 8,
+                name: "Anti-Aging Serum",
+                price: 65,
+                rating: 4.9,
+                reviews: 367,
+                stock: "In Stock",
+                stockClass: "in-stock",
+                category: "serums",
+                location: "Karachi, Pakistan",
+                delivery: "2-3 Days",
+                ingredients: ["Retinol", "Peptides", "Hyaluronic Acid"],
+                image: "https://www.everteen.pk/cdn/shop/files/everteen_anti_aging.webp?v=1769281240&width=1946",
+                description: "Advanced formula to reduce fine lines"
+            }
+        ];
+
+        // Testimonials Data
+        const testimonials = [
+            {
+                name: "Sarah Ahmed",
+                role: "Verified Buyer",
+                rating: 5,
+                text: "GlowCare has completely transformed my skincare routine. The Vitamin C Serum is absolutely amazing - I've seen visible results in just 2 weeks!",
+                image: "https://drromia.com/cdn/shop/files/DSC08327.jpg?v=1776254568&width=2216"
+            },
+            {
+                name: "Ayesha Khan",
+                role: "Skincare Enthusiast",
+                rating: 5,
+                text: "I've tried countless brands, but nothing compares to GlowCare. The quality of ingredients and the results speak for themselves. Highly recommend!",
+                image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
+            },
+            {
+                name: "Fatima Malik",
+                role: "Verified Buyer",
+                rating: 5,
+                text: "The Acne Control Kit worked wonders for my skin. After years of struggling with acne, I finally found something that actually works. Thank you, GlowCare!",
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face"
+            },
+            {
+                name: "Zainab Hussain",
+                role: "Beauty Blogger",
+                rating: 5,
+                text: "As someone who reviews skincare products for a living, I can confidently say GlowCare delivers premium quality at an affordable price point.",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
+            },
+            {
+                name: "Hira Shah",
+                role: "Verified Buyer",
+                rating: 5,
+                text: "The Night Cream has become my holy grail product. I wake up with glowing, hydrated skin every morning. Worth every penny!",
+                image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face"
+            },
+            {
+                name: "Mehwish Ali",
+                role: "Dermatologist",
+                rating: 5,
+                text: "I recommend GlowCare to my patients because of their science-backed formulas and clean ingredients. Excellent brand for all skin types.",
+                image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&h=100&fit=crop&crop=face"
+            }
+        ];
+
+        // Cart State
+        let cart = [];
+
+        // DOM Elements
+        const loader = document.getElementById('loader');
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.getElementById('cartCount');
+        const searchModal = document.getElementById('searchModal');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const productsGrid = document.getElementById('productsGrid');
+        const testimonialsGrid = document.getElementById('testimonialsGrid');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hide loader
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 2000);
+
+            // Render products and testimonials
+            renderProducts(products);
+            renderTestimonials();
+
+            // Initialize scroll animations
+            initScrollAnimations();
+
+            // Initialize counter animation
+            initCounterAnimation();
+        });
+
+        // Render Products
+        function renderProducts(productsToRender) {
+            productsGrid.innerHTML = productsToRender.map((product, index) => `
+                <div class="product-card rounded-2xl animate-on-scroll" style="animation-delay: ${index * 0.1}s;" data-category="${product.category}">
+                    <div class="product-image-wrapper aspect-square">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                        <div class="product-overlay"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium glass" style="color: var(--fg);">Bestseller</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: var(--card);" aria-label="Add to wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            ${generateStars(product.rating)}
+                            <span class="text-sm ml-1" style="color: var(--muted);">(${product.rating})</span>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-1" style="color: var(--fg);">${product.name}</h3>
+                        <p class="text-sm mb-3" style="color: var(--muted);">${product.description}</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xl font-bold" style="color: var(--primary);">$${product.price}</span>
+                            <span class="text-sm ${product.stockClass} font-medium">${product.stock}</span>
+                        </div>
+                        <div class="space-y-2 mb-4 text-sm" style="color: var(--muted);">
+                            <div class="flex items-center gap-2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <span>${product.location}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="3" width="15" height="13"/>
+                                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                                    <circle cx="5.5" cy="18.5" r="2.5"/>
+                                    <circle cx="18.5" cy="18.5" r="2.5"/>
+                                </svg>
+                                <span>Delivery: ${product.delivery}</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-xs font-medium mb-2" style="color: var(--muted);">Key Ingredients:</p>
+                            <div class="flex flex-wrap gap-1">
+                                ${product.ingredients.map(ing => `
+                                    <span class="px-2 py-1 rounded-full text-xs" style="background: rgba(26, 77, 62, 0.1); color: var(--primary);">${ing}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <button onclick="addToCart(${product.id})" class="btn-primary w-full py-3 rounded-xl font-medium flex items-center justify-center gap-2">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"/>
+                                <circle cx="20" cy="21" r="1"/>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Generate Stars
+        function generateStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalf = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<span class="star">&#9733;</span>';
+            }
+            if (hasHalf) {
+                stars += '<span class="star">&#9733;</span>';
+            }
+            return stars;
+        }
+
+        // Render Testimonials
+        function renderTestimonials() {
+            testimonialsGrid.innerHTML = testimonials.map((testimonial, index) => `
+                <div class="testimonial-card p-6 rounded-2xl animate-on-scroll" style="animation-delay: ${index * 0.1}s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        ${generateStars(testimonial.rating)}
+                    </div>
+                    <p class="mb-6" style="color: var(--fg);">${testimonial.text}</p>
+                    <div class="flex items-center gap-3">
+                        <img src="${testimonial.image}" alt="${testimonial.name}" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold" style="color: var(--fg);">${testimonial.name}</h4>
+                            <p class="text-sm" style="color: var(--muted);">${testimonial.role}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCart();
+            openCart();
+        }
+
+        // Update Cart
+        function updateCart() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (totalItems > 0) {
+                cartCount.style.display = 'flex';
+                cartCount.textContent = totalItems;
+            } else {
+                cartCount.style.display = 'none';
+            }
+            
+            cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-12">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="mx-auto mb-4" style="color: var(--muted);">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                        </svg>
+                        <p class="text-lg font-medium mb-2" style="color: var(--fg);">Your cart is empty</p>
+                        <p style="color: var(--muted);">Add some products to get started!</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 mb-4 pb-4" style="border-bottom: 1px solid var(--border);">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover">
+                        <div class="flex-1">
+                            <h4 class="font-medium" style="color: var(--fg);">${item.name}</h4>
+                            <p class="text-sm" style="color: var(--primary);">$${item.price}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 rounded-full flex items-center justify-center" style="background: var(--border);">-</button>
+                                <span class="font-medium">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 rounded-full flex items-center justify-center" style="background: var(--border);">+</button>
+                                <button onclick="removeFromCart(${item.id})" class="ml-auto text-red-500 hover:text-red-700 transition-colors">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update Quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Open Cart
+        function openCart() {
+            cartSidebar.classList.add('open');
+            cartOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Cart
+        function closeCart() {
+            cartSidebar.classList.remove('open');
+            cartOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Cart button click
+        document.getElementById('cartBtn').addEventListener('click', openCart);
+        document.getElementById('closeCart').addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            searchModal.classList.add('open');
+            searchInput.focus();
+        });
+
+        document.getElementById('closeSearch').addEventListener('click', () => {
+            searchModal.classList.remove('open');
+        });
+
+        searchModal.addEventListener('click', (e) => {
+            if (e.target === searchModal) {
+                searchModal.classList.remove('open');
+            }
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (query.length > 0) {
+                const filtered = products.filter(p => 
+                    p.name.toLowerCase().includes(query) || 
+                    p.description.toLowerCase().includes(query) ||
+                    p.ingredients.some(ing => ing.toLowerCase().includes(query))
+                );
+                
+                if (filtered.length > 0) {
+                    searchResults.style.display = 'block';
+                    searchResults.innerHTML = filtered.map(p => `
+                        <div class="flex items-center gap-4 p-4 cursor-pointer hover:opacity-80 transition-opacity" style="border-bottom: 1px solid var(--border);" onclick="searchModal.classList.remove('open'); document.getElementById('products').scrollIntoView({behavior: 'smooth'});">
+                            <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover">
+                            <div>
+                                <h4 class="font-medium" style="color: var(--fg);">${p.name}</h4>
+                                <p class="text-sm" style="color: var(--muted);">$${p.price}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    searchResults.style.display = 'block';
+                    searchResults.innerHTML = '<p class="p-4 text-center" style="color: var(--muted);">No products found</p>';
+                }
+            } else {
+                searchResults.style.display = 'none';
+            }
+        });
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                if (filter === 'all') {
+                    renderProducts(products);
+                } else {
+                    const filtered = products.filter(p => p.category === filter);
+                    renderProducts(filtered);
+                }
+            });
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+        });
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+
+        document.getElementById('closeMobileMenu').addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+
+        // Close mobile menu when clicking links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Scroll events
+        window.addEventListener('scroll', () => {
+            // Navbar scroll effect
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Scroll to top button
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Scroll animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Counter animation
+        function initCounterAnimation() {
+            const counters = document.querySelectorAll('.counter');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseFloat(counter.dataset.target);
+                        const decimals = parseInt(counter.dataset.decimals) || 0;
+                        const duration = 2000;
+                        const start = 0;
+                        const startTime = performance.now();
+                        
+                        function updateCounter(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                            const current = start + (target - start) * easeOutQuart;
+                            
+                            counter.textContent = decimals > 0 ? current.toFixed(decimals) : Math.floor(current);
+                            
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            }
+                        }
+                        
+                        requestAnimationFrame(updateCounter);
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => observer.observe(counter));
+        }
+
+        // Form submissions
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing! We'll send updates to ${email}`);
+            e.target.reset();
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+            e.target.reset();
+        });
+
+        // Initialize cart display
+        updateCart();
+    </script>
+</body>
+</html>
